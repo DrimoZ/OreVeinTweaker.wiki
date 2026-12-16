@@ -1,0 +1,1 @@
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/oreveintweaker) · [Source](https://github.com/DrimoZ/OreVeinTweaker) · [Report a bug](https://github.com/DrimoZ/OreVeinTweaker/issues) · MIT licence (code), artwork all rights reserved with redistribution granted
