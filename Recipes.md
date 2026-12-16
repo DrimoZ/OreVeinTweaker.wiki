@@ -1,5 +1,3 @@
-# Recipes
-
 The parts for `[copper]` and `[iron]` go in the matching section of `config/oreveintweaker-common.toml`,
 in place of the same key; anything you do not paste stays as it is. A new vein is a
 [file of its own](Vein-files), named in its first line.

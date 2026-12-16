@@ -1,5 +1,3 @@
-# The config file
-
 `config/oreveintweaker-common.toml` tunes the two vanilla veins, **`[copper]`** and **`[iron]`**, and
 holds the settings of the [census](Census) and [strip](Strip-and-keys) commands. It reloads by itself
 when you save it, while the game runs.

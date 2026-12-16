@@ -1,5 +1,3 @@
-# Where veins generate
-
 **(1.4.0)** Three options say where a vein may be, for every vein: vein files, `[copper]`, `[iron]` and
 the slots. A fourth, `near`, ties a new vein to another one.
 

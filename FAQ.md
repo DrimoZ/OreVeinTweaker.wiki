@@ -1,5 +1,3 @@
-# FAQ
-
 ## My existing world?
 
 Only chunks generated after a change are affected. Explored areas keep their veins, and the border with

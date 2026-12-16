@@ -1,5 +1,3 @@
-# Census
-
 `/oreveintweaker census [radius]` (operators) tells you how much ore the world actually holds around
 you, to check a config or compare two of them. A modded pack has dozens of ores, so the chat only gives
 a **summary**, and everything else is one click or one command away:

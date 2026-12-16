@@ -1,5 +1,3 @@
-# Strip and keys
-
 `/oreveintweaker strip [radius] [min_y max_y]` (operators) clears everything around you except ores, raw
 and storage blocks, and bedrock: the veins are left floating, easy to see and to screenshot.
 

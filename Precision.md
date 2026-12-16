@@ -1,5 +1,3 @@
-# Precision
-
 The multipliers were calibrated against measurements of vanilla generation, then checked in game, two
 ways:
 

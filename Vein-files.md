@@ -1,5 +1,3 @@
-# Vein files
-
 A new kind of vein is **one small TOML file** in `config/oreveintweaker/veins/`. As many files as you
 want, one vein each; `/oreveintweaker reload` applies them (or a restart).
 
