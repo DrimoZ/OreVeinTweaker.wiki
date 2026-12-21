@@ -51,7 +51,7 @@ All defaults are vanilla: installing the mod changes nothing until you edit a fi
 | 1.21.1 | NeoForge 21.1.252+ | 21 |
 | 26.1.2 | NeoForge 26.1.2.112+ | 25 |
 
-Every version has the same features. Options marked **(1.4.0)** in this wiki are new in 1.4.0.
+Every version has the same features. Options marked **(1.4.0)** or **(1.5.0)** in this wiki are new in that version.
 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/oreveintweaker) ·
 [Source](https://github.com/DrimoZ/OreVeinTweaker) ·
