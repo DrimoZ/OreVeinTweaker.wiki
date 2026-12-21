@@ -23,7 +23,8 @@ start, so it always matches the installed version.
 | `filler` | **required** | | Block the ore sits in |
 | `min_y`, `max_y` | **required** | `-2032` to `2031` | Height range, any size |
 | `enabled` | `true` | | `false` = ignored |
-| `size` | `1.0` | `0` to `4.5` | Vein volume, `1.0` = about one vanilla vein type |
+| `size` | `1.0` | `0` to `4.5` | Size of each vein, `1.0` = about the veins of one vanilla type |
+| `frequency` | `1.0` | `0.1` to `100` | How many veins, [below](#frequency) **(1.5.0)** |
 | `ore_amount` | `1.0` | `0` to `5` | Ore vs filler, as for [copper and iron](Config-file) |
 | `raw_block_amount` | `1.0` | `0` to `50` | Raw blocks among the ore |
 | `raw_block` | the `ore` block | | Block of the raw ore blocks |
@@ -52,6 +53,25 @@ gives the reason. An option the mod does not know (a misspelt name) is ignored, 
   alphabetical order.
 - **Cost**: each vein adds about **1 to 2% to chunk generation time** (measured on 1.20.1, at 50 to 60
   blocks of height). Past 16 veins the log says so. A dimension that no vein names costs nothing.
+
+## `frequency`
+
+**(1.5.0)** `size` sets how big each vein is, `frequency` how many there are:
+
+```toml
+size = 0.2        # small veins...
+frequency = 10    # ...ten times as many as vanilla copper's
+```
+
+- The blocks are **`frequency` x `size`** times vanilla copper's: 2 here. That product is limited to
+  `4.5`, where nearly all the vein heights are vein, so many veins have to be small ones.
+- `frequency = 1` is how every vein worked before: `size` alone, the vein is unchanged.
+- The [reload report](Config-file#oreveintweaker-reload) gives the result as **veins per 10 x 10 chunks**,
+  to balance veins against each other. It is an estimate: within about 15% in measured cases, and up to
+  40% too high for many small veins in a large total (`frequency` x `size` above 2.5), where veins start
+  to merge into one another ([measured](Precision#frequency-150)). A taller height range holds more veins.
+- How: the mod reads the noise that decides where veins are at a finer or coarser scale, without
+  touching the ribbons inside them. A finer scale gives more, smaller vein regions.
 
 ## `ore_deepslate`
 
