@@ -66,10 +66,12 @@ frequency = 10    # ...ten times as many as vanilla copper's
 - The blocks are **`frequency` x `size`** times vanilla copper's: 2 here. That product is limited to
   `4.5`, where nearly all the vein heights are vein, so many veins have to be small ones.
 - `frequency = 1` is how every vein worked before: `size` alone, the vein is unchanged.
-- The [reload report](Config-file#oreveintweaker-reload) gives the result as **veins per 10 x 10 chunks**,
-  to balance veins against each other. It is an estimate: within about 15% in measured cases, and up to
+- The [reload report](Config-file#oreveintweaker-reload) gives the result in plain numbers: **veins per 10 x 10
+  chunks, ore per chunk and blocks per vein**,
+  to balance veins against each other. They are estimates: within about 20% in measured cases, and up to
   40% too high for many small veins in a large total (`frequency` x `size` above 2.5), where veins start
-  to merge into one another ([measured](Precision#frequency-150)). A taller height range holds more veins.
+  to merge into one another ([measured](Precision#frequency-and-the-reports-counts-150)). A taller height range holds more veins,
+  though not in proportion: a vein region is taller than most ranges, which cut it rather than lose it.
 - How: the mod reads the noise that decides where veins are at a finer or coarser scale, without
   touching the ribbons inside them. A finer scale gives more, smaller vein regions.
 

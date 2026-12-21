@@ -59,15 +59,20 @@ and gives one line per vein with its settings, then what went wrong, if anything
 4 new veins on, folder: config/oreveintweaker/veins
   copper: size 1, ore x1, raw x1
   iron: off
-  coal: Y -30..40, size 2, ore x1, raw x1
-  anthracite: Y -30..40, near coal, size 3, ore x1, raw x1
-  zinc: Y -20..60, size 1.5, ore x1, raw x1
+  gold: Y -60..-10, about 0.28 veins per 10x10 chunks, 4.4 ore per chunk, 7800 blocks per vein, size 1, ore x1, raw x1
+  coal: Y -60..49, frequency 20, about 3.1 veins per 10x10 chunks, 25 ore per chunk, 4100 blocks per vein, size 0.1, ore x1, raw x1
+  zinc: Y -20..60, about 0.27 veins per 10x10 chunks, 13 ore per chunk, 24000 blocks per vein, size 1.5, ore x1, raw x1
     not in this game, left out: create:zinc_ore, create:raw_zinc_block (a list with nothing left uses minecraft:stone)
-  gems: Y 0..40, size 1, ore x1, raw x1, biomes minecraft:desrt
+  gems: Y 0..40, about ... (the counts), size 1, ore x1, raw x1, biomes minecraft:desrt
     unknown option 'colour', ignored (see _example.toml)
   SKIPPED broken.toml: shape must be "ribbon", "column", "layer" or "mass"
   gems: not in this world, never matches: biome minecraft:desrt
 ```
+
+**The counts (1.5.0)** are estimates, to balance veins against each other: veins per 10 x 10 chunks, ore
+(and raw) blocks per chunk, vein blocks per vein. They are what the vein generates before caves, lakes and
+the surface open it, and before `near` and `biomes` restrict it. [Measured](Precision#frequency-and-the-reports-counts-150): within
+about 20% of what the vein really places, up to 40% for many small veins in a large total and for `layer`.
 
 The same report goes to the log at start. Dimension and biome names are checked against the world at
 server start and on every reload.

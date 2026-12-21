@@ -50,19 +50,31 @@ little weaker than at copper's.
 | [Surface](Vein-files#how-a-new-vein-generates), vein set to Y 0..200 | 98% of its blocks kept, 93% fewer left in the open |
 | New veins and vanilla's vein noises | read directly, equal to vanilla's to the bit at every development start |
 
-## `frequency` (1.5.0)
+## `frequency` and the report's counts (1.5.0)
 
-Six veins over Y -60..49, counted with `OVT_FREQTEST` (separate vein regions in 4 areas of 2048 x 2048
-blocks) against the reload report's estimate. The block volume is `frequency` x `size` in every case.
+Test veins counted with `OVT_FREQTEST`: separate vein regions in 4 areas of 2048 x 2048 blocks, and the
+blocks the real algorithm places at 2 million points of each vein's heights, against the
+[reload report](Config-file#oreveintweaker-reload). The block volume is `frequency` x `size` in every case
+(x1.01, x2.00, x1.97, x0.50, x2.44, x3.84 for products 1, 2, 2, 0.5, 2.5, 4).
 
-| `size`, `frequency` | Blocks vs vanilla copper | Veins per 10 x 10 chunks, report | Measured |
-|---|---|---|---|
-| 1, 1 | x1.01 | 0.33 | 0.37 |
-| 2, 0.25 | x0.50 | 0.058 | 0.061 |
-| 0.5, 4 | x2.00 | 1.1 | 1.28 |
-| 0.1, 20 | x1.97 | 3.1 | 3.32 |
-| 2, 2 | x3.84 | 0.46 | 0.33 |
-| 0.05, 50 | x2.44 | 4.8 | 3.0 |
+| Vein | Veins per 10 x 10 chunks, report / counted | Ore per chunk, report / placed |
+|---|---|---|
+| Y -60..49, size 1 | 0.33 / 0.37 | 12 / 11.9 |
+| Y -60..49, size 2, frequency 0.25, ore x0.5 | 0.058 / 0.061 | 3 / 2.84 |
+| Y -60..49, size 0.5, frequency 4, ore x2 | 1.1 / 1.28 | 51 / 53.2 |
+| Y -60..49, size 0.1, frequency 20 | 3.1 / 3.32 | 25 / 26.2 |
+| Y -60..49, size 2, frequency 2 | 0.46 / 0.33 | |
+| Y -60..49, size 0.05, frequency 50 | 4.8 / 3.0 | |
+| Y -60..-20, size 1 | 0.28 / 0.31 | 3.1 / 2.99 |
+| Y -60..-20, size 0.1, frequency 10 | 1.1 / 1.20 | 3.1 / 3.55 |
+| Y -60..-10, size 1 | 0.28 / 0.33 | 4.4 / 3.54 |
+| Y -60..250, size 1 | 0.49 / 0.50 | 39 / 37.5 |
+| Y 0..400, size 1 | 0.57 / 0.61 | 52 / 46.6 |
+| Y -60..49, `mass`, size 1 | 0.062 / 0.078 | 11 / 10.2 |
+| Y -60..49, `column`, size 3 | 0.48 / 0.58 | 39 / 40.0 |
+| Y -60..49, `layer`, size 1 | 0.037 / 0.061 | 12 / 12.3 |
 
-The count rests on a measured table of vein regions by noise scale and threshold, from 8 to 271 regions
-a cell: the last two rows sit where it has the fewest.
+The vein count rests on a measured table of vein regions by noise scale and threshold, 8 to 271 regions a
+cell: the large totals (size 2 with frequency 2, size 0.05 with frequency 50) sit where it has the fewest,
+and the `layer` count on only 40 regions. Ore per chunk is the vein's share of its heights times vanilla's
+1 ore for 4 filler blocks, scaled by `ore_amount`.
