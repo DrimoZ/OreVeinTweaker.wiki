@@ -51,7 +51,7 @@ different: in a vein file, the whole file is skipped and the reload says why.
 
 ## `/oreveintweaker reload`
 
-Operators (permission level 2). Re-reads this file and every [vein file](Vein-files) without a restart,
+Operators (permission level 2). Re-reads this file, every [vein file](Vein-files) and [shape](Shapes#your-own-shapes) without a restart,
 and gives one line per vein with its settings, then what went wrong, if anything:
 
 ```
@@ -65,7 +65,7 @@ and gives one line per vein with its settings, then what went wrong, if anything
     not in this game, left out: create:zinc_ore, create:raw_zinc_block (a list with nothing left uses minecraft:stone)
   gems: Y 0..40, about ... (the counts), size 1, ore x1, raw x1, biomes minecraft:desrt
     unknown option 'colour', ignored (see _example.toml)
-  SKIPPED broken.toml: shape must be "ribbon", "column", "layer" or "mass"
+  SKIPPED broken.toml: no shape named "colum", only ribbon, column, layer, mass (a file that is wrong in shapes/ is not one)
   gems: not in this world, never matches: biome minecraft:desrt
 ```
 
@@ -86,7 +86,7 @@ server start and on every reload.
 
 Older configs added new veins here. They still work, with the options above plus `min_y` and `max_y`,
 off by default. **Only [vein files](Vein-files) get the newer options** (`seed`, `ore_deepslate`,
-`shape`, `near`), and the reload report says so next to a slot that is on. For anything new, use a vein
+`shape`, `near`, percentages, rocks), and the reload report says so next to a slot that is on. For anything new, use a vein
 file: no limit on their number, and one file per vein is easier to read and to share.
 
 | Slot | Ore | Filler | Height |

@@ -110,6 +110,71 @@ min_y = -10
 max_y = 40
 ```
 
+**Coal, in the block of each rock** (1.6.0): Mineralogy's rocks with KubeJS ores. The page
+[Ore by rock](Ore-by-rock) explains how the blocks are found.
+```toml
+# config/oreveintweaker/veins/rock_coal.toml
+ore = "minecraft:coal_ore"
+match_rock = true                    # finds minecraft:deepslate_coal_ore, kubejs:slate_coal_ore...
+ore_by_rock = ["mineralogy:marble = kubejs:charbon_blanc"]   # ...and this one has a name of its own
+ore_percent = 60                     # no filler: the other 40% stay the rock they are
+size = 6
+min_y = -30
+max_y = 90
+```
+
+**Giant iron pillars, ore inside and crust outside** (1.6.0)
+```toml
+# config/oreveintweaker/veins/iron_pillars.toml
+shape = "column"
+thickness = 3
+holes = 0
+size = 20
+ore_percent = 35
+raw_percent = 5
+ore_layout = "core"
+ore = "minecraft:iron_ore"
+ore_deepslate = "minecraft:deepslate_iron_ore"
+raw_block = "minecraft:raw_iron_block"
+filler = "minecraft:tuff"
+min_y = -60
+max_y = 120
+```
+
+**Amethyst tubes** (1.6.0): a shape of your own, hollow and upright.
+```toml
+# config/oreveintweaker/shapes/geode_tube.toml
+stretch = [1, 5, 1]
+thickness = 2.5
+fill = 0.25
+hollow = 0.6
+holes = 0
+```
+```toml
+# config/oreveintweaker/veins/amethyst.toml
+shape = "geode_tube"
+size = 2
+ore = "minecraft:amethyst_block"
+filler = "minecraft:calcite"
+ore_percent = 50
+ore_layout = "even"
+min_y = -50
+max_y = 50
+```
+
+**Many small pockets** (1.6.0): solid, scattered, all ore.
+```toml
+# config/oreveintweaker/veins/lapis_pockets.toml
+shape = "mass"
+size = 0.1
+frequency = 20
+ore_percent = 100
+ore = "minecraft:lapis_ore"
+ore_deepslate = "minecraft:deepslate_lapis_ore"
+min_y = -40
+max_y = 40
+```
+
 ## Complete setups
 
 **Expert pack: rare veins, each one a jackpot**

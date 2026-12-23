@@ -78,3 +78,39 @@ The vein count rests on a measured table of vein regions by noise scale and thre
 cell: the large totals (size 2 with frequency 2, size 0.05 with frequency 50) sit where it has the fewest,
 and the `layer` count on only 40 regions. Ore per chunk is the vein's share of its heights times vanilla's
 1 ore for 4 filler blocks, scaled by `ore_amount`.
+
+## Free sizes and shapes (1.6.0)
+
+Blocks the real algorithm places at 2 million points of each vein's heights, Y -60..49, against the
+[reload report](Config-file#oreveintweaker-reload), and separate vein regions counted as above.
+
+| Vein | Veins per 10 x 10 chunks, report / counted | Ore per chunk, report / placed |
+|---|---|---|
+| `size = 5` | 0.17 / 0.17 | 64 / 65.5 |
+| `size = 10` | 0.17 / 0.16 | 130 / 130 |
+| `size = 20` | 0.17 / 0.19 | 260 / 259 |
+| `thickness = 3`, size 1 | 0.33 / 0.35 | 12 / 10.8 |
+| `stretch = [4, 4, 0.5]`, size 1 | 0.17 / 0.16 | 12 / 11.4 |
+| `fill = 0.3`, `holes = 0`, size 1 | 0.14 / 0.14 | 11 / 9.6 |
+| `tube` of the [Shapes](Shapes#your-own-shapes) page, size 1 | 0.19 / 0.13 | 14 / 12.5 |
+
+`ore_percent = 40` with `"core"` places 39.9% to 40.0% ore, in a tube and in a `mass`. A `frequency` x `size` of
+450 fills 70% of the rock: all of it, but the 30% of holes.
+
+Every vein file of 1.5.0 tested (12, covering its options) places the same blocks in 1.6.0, compared at a million
+points each.
+
+## Cost (1.6.0)
+
+400 fresh chunks of the same place, on 1.20.1 without other mods, 8 veins of `size = 2` from Y -50 to 60:
+
+| Veins | Time per chunk | Per vein |
+|---|---|---|
+| none | 72.8 ms | |
+| 8 | 82.8 and 83.6 ms | +1.3 ms: 0.8% per 50 blocks of height |
+| 8 with `match_rock` | 85.4 and 87.7 ms | +1.7 ms: 1.1% per 50 blocks of height |
+
+Before 1.6.0 skipped the places where a vein cannot be, the same 8 veins took 111 and 108 ms. The blocks are the
+same: on 21 veins and 150 chunks each, not one block of a vein was in a skipped place.
+
+In a pack whose terrain and structures take longer, the same milliseconds are a smaller share.

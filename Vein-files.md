@@ -20,17 +20,23 @@ start, so it always matches the installed version.
 | Option | Default | Limits | What it does |
 |---|---|---|---|
 | `ore` | **required** | | Block of the ore, or a [palette](Config-file#palettes) |
-| `filler` | **required** | | Block the ore sits in |
+| `filler` | the rock already there | | Block the ore sits in **(1.6.0: was required)** |
 | `min_y`, `max_y` | **required** | `-2032` to `2031` | Height range, any size |
 | `enabled` | `true` | | `false` = ignored |
-| `size` | `1.0` | `0` to `4.5` | Size of each vein, `1.0` = about the veins of one vanilla type |
+| `size` | `1.0` | `0` to `100` | Size of each vein, `1.0` = about the veins of one vanilla type, [below](#big-sizes) **(1.6.0: was 4.5 at most)** |
 | `frequency` | `1.0` | `0.1` to `100` | How many veins, [below](#frequency) **(1.5.0)** |
-| `ore_amount` | `1.0` | `0` to `5` | Ore vs filler, as for [copper and iron](Config-file) |
-| `raw_block_amount` | `1.0` | `0` to `50` | Raw blocks among the ore |
+| `ore_percent`, `raw_percent` | | `0` to `100` | What the vein is made of, [below](#what-a-vein-is-made-of) **(1.6.0)** |
+| `ore_layout` | `"vanilla"` | `"vanilla"`, `"even"`, `"core"` | Where the ore is in the vein, [below](#what-a-vein-is-made-of) **(1.6.0)** |
+| `ore_amount` | `1.0` | `0` to `5` | Ore vs filler, as for [copper and iron](Config-file): the older way to write `ore_percent` |
+| `raw_block_amount` | `1.0` | `0` to `50` | Raw blocks among the ore: the older way to write `raw_percent` |
 | `raw_block` | the `ore` block | | Block of the raw ore blocks |
 | `ore_deepslate` | none | | The ore in deepslate, [below](#ore_deepslate) **(1.4.0)** |
 | `seed` | the file name | any text | Decides the ribbons, [below](#seed) **(1.4.0)** |
-| `shape` | `"ribbon"` | `"ribbon"`, `"column"`, `"layer"`, `"mass"` | See [Shapes](Shapes) **(1.4.0)** |
+| `shape` | `"ribbon"` | `"ribbon"`, `"column"`, `"layer"`, `"mass"`, or yours | See [Shapes](Shapes) **(1.4.0; your own: 1.6.0)** |
+| `stretch`, `thickness`, `fill`, `hollow`, `holes`, `fade` | the shape's | | Change the shape for this vein, see [Shapes](Shapes#every-value) **(1.6.0)** |
+| `match_rock` | `false` | | Uses the ore's own block for each rock, see [Ore by rock](Ore-by-rock) **(1.6.0)** |
+| `ore_by_rock` | none | `"rock = ore"` entries | The ore for a rock, by hand, see [Ore by rock](Ore-by-rock) **(1.6.0)** |
+| `rocks`, `except_rocks` | every rock | ids or `#tags` | The rocks the vein goes in, see [Ore by rock](Ore-by-rock#only-some-rocks) **(1.6.0)** |
 | `dimensions` | the Overworld | ids, or `["*"]` | See [Where veins generate](Where-veins-generate#dimensions) **(1.4.0)** |
 | `biomes`, `except_biomes` | every biome | ids or `#tags` | See [Where veins generate](Where-veins-generate#biomes) **(1.4.0)** |
 | `near` | none | a vein's name, `"copper"`, `"iron"` | Only inside another vein's zones, see [near](Where-veins-generate#near-another-vein) **(1.4.0)** |
@@ -48,11 +54,61 @@ gives the reason. An option the mod does not know (a misspelt name) is ignored, 
   sand or sea floor; hills and mountains keep their veins inside. On a vein set to Y 0..200, 98% of its
   blocks were kept and 93% fewer were left in the open. The rest were opened later by a cave, a ravine
   or a lake, as these open the stone around them. Deeper down, cave walls and floors keep their veins.
-- **Where veins meet**: a vanilla vein wins over a new one. Between new veins, a vein with
+- **Never in the bedrock (1.6.0)**: a vein stops 5 blocks before the lowest and highest layers of its
+  dimension, where the bedrock is.
+- **Caves**: caves and ravines cut through a vein, but some tunnels (the game's *carvers*) only dig the blocks of
+  the tag `#minecraft:overworld_carver_replaceables` (`nether_carver_replaceables` in the Nether): stone, copper
+  and iron ores are in it, gold or coal ores are not and stay hanging in the tunnel, about 1% of a vein. Add
+  your vein's blocks to that tag with a datapack or KubeJS to have them dug.
+- **Where veins meet**: a vanilla vein wins over a new one, and one that [looks at the rock](Ore-by-rock) comes
+  after all the others. Between new veins, a vein with
   [`near`](Where-veins-generate#near-another-vein) wins, then the config's slots, then the files in
   alphabetical order.
-- **Cost**: each vein adds about **1 to 2% to chunk generation time** (measured on 1.20.1, at 50 to 60
-  blocks of height). Past 16 veins the log says so. A dimension that no vein names costs nothing.
+- **Cost**: each vein adds about **1% to chunk generation time per 50 blocks of height**
+  ([measured](Precision#cost-160), at `size = 2`) **(1.6.0; it was about 3%)**. Past 16 veins the log says so. A dimension that no vein names costs nothing.
+
+## What a vein is made of
+
+**(1.6.0)** In percent of the vein's blocks, the filler being the rest:
+
+```toml
+ore_percent = 24
+raw_percent = 1
+# so 75% filler
+```
+
+Vanilla's veins are about 20% ore and 0.4% raw blocks. If the two add up to more than 100, they are
+brought down to 100 and the reload report says so. `raw_percent` left out is 0.
+
+`ore_layout` says where that ore is:
+
+| Value | |
+|---|---|
+| `"vanilla"` | richer in the middle of the vein than at its ends, as vanilla's |
+| `"even"` | the same everywhere |
+| `"core"` | all the ore in the heart of the ribbons (or of a `mass`), the filler around it, like a crust |
+
+With `"vanilla"` the share is an average: large veins are a little richer. The older `ore_amount` and
+`raw_block_amount` still work, and a file that uses them is unchanged: `ore_amount = 1` is 20% ore,
+**`5` is 100%, so the filler never shows** (the reload report now says it). When a file has both, the percentages win.
+
+**Without `filler`**, only the ore is placed and the rock around it stays what it is.
+
+## Big sizes
+
+**(1.6.0)** `size` goes up to 100, and `frequency` x `size` has no limit of its own.
+
+- **Up to 4.5**, as before: the zones where veins are get wider, the ribbons do not change.
+- **Above**, the ribbons get thicker, inside zones that stay apart from one another: `size = 20` gives big
+  separate veins and not one that fills the world.
+
+  ![size 20](images/size-20.png)
+
+- **Around 270 all the rock is vein**, but the 30% of [holes](Shapes#every-value) of a vanilla ribbon: nothing
+  more fits, and the reload report says so.
+
+`[copper]` and `[iron]` stay at 4.5: those are vanilla's own ribbons, which the mod does not touch. Turn
+them off and write a vein file for bigger ones.
 
 ## `frequency`
 
@@ -63,8 +119,8 @@ size = 0.2        # small veins...
 frequency = 10    # ...ten times as many as vanilla copper's
 ```
 
-- The blocks are **`frequency` x `size`** times vanilla copper's: 2 here. That product is limited to
-  `4.5`, where nearly all the vein heights are vein, so many veins have to be small ones.
+- The blocks are **`frequency` x `size`** times vanilla copper's: 2 here. Above `4.5` the ribbons get
+  [thicker](#big-sizes) to hold them **(1.6.0; it was the limit)**.
 - `frequency = 1` is how every vein worked before: `size` alone, the vein is unchanged.
 - The [reload report](Config-file#oreveintweaker-reload) gives the result in plain numbers: **veins per 10 x 10
   chunks, ore per chunk and blocks per vein**,

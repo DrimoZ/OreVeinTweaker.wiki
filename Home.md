@@ -7,8 +7,8 @@ plain config files:
 - **turn them off**, **resize** them, make them **richer or poorer**;
 - **rebuild them** from any block of any mod, or a weighted mix of blocks;
 - **add new kinds of veins**, as many as you want, one small file each: at the heights you choose, in
-  the dimensions and biomes you choose, as ribbons, columns, layers or solid masses, even only where
-  another vein is;
+  the dimensions, biomes and rocks you choose, as ribbons, columns, layers, solid masses or a shape of your
+  own, even only where another vein is;
 - **count** what the world holds around you, and **strip** the stone away to see the veins.
 
 ## Install
@@ -20,7 +20,7 @@ plain config files:
 | **Client of a server** | Optional. It only adds two [strip keys](Strip-and-keys#two-keys), unbound until you set them. |
 
 1. Start the game or the server once: the mod writes `config/oreveintweaker-common.toml` and the
-   folder `config/oreveintweaker/veins/`.
+   folders `veins/` and `shapes/` in `config/oreveintweaker/`.
 2. Edit, save, and **explore new chunks**. The config reloads while the game runs, and
    `/oreveintweaker reload` applies the vein files: no restart.
 
@@ -35,7 +35,8 @@ All defaults are vanilla: installing the mod changes nothing until you edit a fi
 |---|---|
 | [Config file](Config-file) | `[copper]` and `[iron]`: off, size, richness, blocks, where |
 | [Vein files](Vein-files) | **every option of a new vein**, with its default and limits |
-| [Shapes](Shapes) | ribbons, columns, layers and masses |
+| [Shapes](Shapes) | ribbons, columns, layers, masses, and your own |
+| [Ore by rock](Ore-by-rock) | the ore block of each rock, and veins in chosen rocks only |
 | [Where veins generate](Where-veins-generate) | dimensions, biomes, and `near`: a vein only where another one is |
 | [Recipes](Recipes) | ready-made configs, from one line to a whole pack |
 | [Census](Census) | count the ores around you, export a web page, compare two configs |
@@ -51,7 +52,7 @@ All defaults are vanilla: installing the mod changes nothing until you edit a fi
 | 1.21.1 | NeoForge 21.1.252+ | 21 |
 | 26.1.2 | NeoForge 26.1.2.112+ | 25 |
 
-Every version has the same features. Options marked **(1.4.0)** or **(1.5.0)** in this wiki are new in that version.
+Every version has the same features. Options marked **(1.4.0)**, **(1.5.0)** or **(1.6.0)** in this wiki are new in that version.
 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/oreveintweaker) ·
 [Source](https://github.com/DrimoZ/OreVeinTweaker) ·
