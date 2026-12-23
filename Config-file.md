@@ -4,6 +4,25 @@ when you save it, while the game runs.
 
 **New veins are not in this file**: each one is [its own small file](Vein-files).
 
+A section looks like this. Keep only what you change, or all of it: an option that is missing is written back with its
+default.
+
+```toml
+[copper]
+    enabled = true
+    size = 1.5                              # half as much vein again
+    ore_amount = 1.0
+    raw_block_amount = 2.0                  # twice the raw blocks
+    ore = "minecraft:copper_ore"
+    raw_block = "minecraft:raw_copper_block"
+    filler = "minecraft:granite*3, minecraft:diorite"
+    dimensions = []
+    biomes = []
+    except_biomes = ["#minecraft:is_ocean"]
+```
+
+More of them: [recipes for copper and iron](Recipes#copper-and-iron).
+
 ## `[copper]` and `[iron]`
 
 | Option | Default | Limits | What it does |
@@ -20,6 +39,19 @@ when you save it, while the game runs.
 | `except_biomes` | `[]` | | Biomes they never generate in; wins over `biomes` **(1.4.0)** |
 
 `[]` means no limit.
+
+**Size and richness together.** Vanilla's veins hold about 1 ore for 4 filler blocks. What a few settings give:
+
+| `size` | `ore_amount` | Vein blocks | Ore |
+|---|---|---|---|
+| `1` | `1` | as vanilla | as vanilla |
+| `2` | `1` | x2 | x2 |
+| `2` | `0.5` | x2 | as vanilla, more spread out |
+| `0.5` | `2` | x0.5 | as vanilla, more packed |
+| `1` | `5` | as vanilla | x5: no filler left |
+| `1` | `0` | as vanilla | none |
+
+These are round figures, the [measured ones](Precision) are a few percent away.
 
 **Order of effects.** `size` decides where veins are. Inside a vein, `ore_amount` decides ore vs
 filler, then `raw_block_amount` decides which ore becomes a raw block. Finally the blocks are swapped
@@ -38,7 +70,13 @@ weight after `*` (1 when left out):
 ore = "create:zinc_ore*3, minecraft:copper_ore"   # three zinc for one copper
 ```
 
-Weights that add up to 100 read as percentages. A single block behaves exactly as a list of one.
+```toml
+ore = "minecraft:iron_ore*97, minecraft:diamond_ore*3"                        # 3% diamond
+filler = "minecraft:tuff*6, minecraft:smooth_basalt*3, minecraft:calcite"     # a mixed rock
+filler = ["minecraft:tuff*6", "minecraft:smooth_basalt*3"]                    # vein files: a list works too
+```
+
+Weights that add up to 100 read as percentages. The blocks are mixed one by one, not in patches. A single block behaves exactly as a list of one.
 
 ## Blocks that do not exist
 
@@ -78,6 +116,11 @@ The same report goes to the log at start. Dimension and biome names are checked 
 server start and on every reload.
 
 ## `[census]` and `[strip]`
+
+```toml
+[census]
+    blocks = ["minecraft:calcite", "minecraft:tuff"]
+```
 
 - `[census] blocks`: other blocks to count, see [Census](Census#counting-other-blocks).
 - `[strip]`: what strip keeps and removes, and its height range, see [Strip and keys](Strip-and-keys).

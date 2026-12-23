@@ -100,6 +100,20 @@ Blocks the real algorithm places at 2 million points of each vein's heights, Y -
 Every vein file of 1.5.0 tested (12, covering its options) places the same blocks in 1.6.0, compared at a million
 points each.
 
+## The recipes and ordinary ore
+
+[What vanilla gives](Balancing#what-vanilla-gives) was counted over 256 fresh chunks of the Overworld and of the Nether
+(1.20.1, large veins off), and the [pack of eight veins](Recipe-packs#every-vanilla-ore-as-veins) over 576 of the Overworld,
+with the [datapack](Balancing#only-veins-no-scattered-ore) that removes ordinary ore. The same datapack without any vein left
+none of the sixteen ores of the Overworld in 256 chunks.
+
+[Two files with one seed](Recipes#two-ores-one-vein), over 400 chunks: with rocks, 8,650 copper ores from Y -6 to 50 and
+8,265 gold ones from Y -50 to 7; with a biome, gold in that biome only, iron only outside it, and as many of the two
+together as the vein has alone, to the block.
+
+Every vein and shape file of this wiki is read by the mod itself before it is published, and the counts under the
+recipes are its own report.
+
 ## Cost (1.6.0)
 
 400 fresh chunks of the same place, on 1.20.1 without other mods, 8 veins of `size = 2` from Y -50 to 60:

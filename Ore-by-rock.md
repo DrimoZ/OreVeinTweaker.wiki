@@ -53,6 +53,8 @@ min_y = -40
 max_y = 80
 ```
 
+More examples: [recipes for rock mods](Recipe-mods#mineralogy-and-other-rock-mods).
+
 ## Only some rocks
 
 ```toml
@@ -68,6 +70,16 @@ max_y = 40
 `rocks` are the only blocks the vein may replace, and they can be anything, not just rocks. `except_rocks` are
 the ones it never does. Left out, a vein goes in every rock: the stone, netherrack and end stone tags of
 vanilla and of the mod loader, which rock mods fill in, less what is polished, cobbled or in bricks.
+
+```toml
+rocks = ["minecraft:deepslate"]                    # one rock
+rocks = ["#minecraft:stone_ore_replaceables"]      # a tag: stone, granite, diorite, andesite
+except_rocks = ["#minecraft:deepslate_ore_replaceables"]   # everything but deepslate and tuff
+rocks = ["minecraft:dirt"]                         # not a rock, but it works
+```
+
+The [tags of vanilla's rocks](Names#rocks-for-rocks-except_rocks-and-ore_by_rock) are on the page Names. Two veins with the
+same seed and different rocks make [one vein that changes ore](Recipes#two-ores-one-vein).
 
 A vein in few rocks has fewer blocks than its `size` says: `size` counts the blocks as if all was rock.
 

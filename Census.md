@@ -43,6 +43,8 @@ Clicking an ore's name in the chat runs `census ore` for it. `<name>` is the id 
 (`zinc_ore`, `create:zinc_ore`) or part of it (`zinc`); if several match, they are listed to click, with
 their combined total and share.
 
+**In practice**: [balance a pack](Balancing), or [all the commands with examples](Commands#counting).
+
 ## What it counts
 
 - The **radius** is in chunks (default 8 = 128 blocks, up to 32), around you, in **your current
@@ -92,6 +94,14 @@ The page and the chat are in English, French, Spanish, German, Portuguese, Russi
 follows your browser (`?lang=fr` forces one), the chat follows the language of the game.
 
 ## Comparing two configs
+
+**An example**: is a pack still fair after its gold vein was doubled?
+
+```
+/oreveintweaker census save before 10
+(change the vein, /oreveintweaker reload, go to land nobody has seen)
+/oreveintweaker census diff before 10
+```
 
 `census save <name> [radius]` keeps the current per-chunk counts under a name; after changing the config
 and exploring **new** chunks, `census diff <name> [radius]` compares what is around you now with it. Only

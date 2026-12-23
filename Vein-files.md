@@ -15,6 +15,56 @@ Every start writes **`_example.toml`** in that folder, with every option explain
 another name and edit the copy. Files starting with `_` are ignored, and this one is rewritten at every
 start, so it always matches the installed version.
 
+**See also:** [your first vein, step by step](Your-first-vein) · [each option in pictures](Options-in-pictures) ·
+[recipes](Recipes) · [names to copy](Names)
+
+## A file with everything in it
+
+No vein needs all of this: it shows how each option is written. Only `ore`, `min_y` and `max_y` are required, and the
+order does not matter.
+
+```toml
+# config/oreveintweaker/veins/all_options.toml
+enabled = true
+seed = "all_options"
+
+# how big, how many, how high
+size = 1.5
+frequency = 2.0
+min_y = -40
+max_y = 100
+
+# blocks
+ore = "minecraft:emerald_ore*3, minecraft:diamond_ore"
+ore_deepslate = "minecraft:deepslate_emerald_ore*3, minecraft:deepslate_diamond_ore"
+raw_block = "minecraft:emerald_block"
+filler = "minecraft:calcite*3, minecraft:diorite"
+ore_percent = 20
+raw_percent = 0.2
+ore_layout = "core"
+
+# shape: a name, then what this vein changes in it
+shape = "column"
+stretch = [0.7, 3, 0.7]
+thickness = 1.5
+fill = 0.1
+hollow = 0.2
+holes = 0.1
+fade = 10
+
+# where
+dimensions = ["minecraft:overworld"]
+biomes = ["#minecraft:is_mountain", "#minecraft:is_hill"]
+except_biomes = ["minecraft:deep_dark"]
+near = "copper"
+
+# rock
+match_rock = true
+ore_by_rock = ["minecraft:tuff = minecraft:deepslate_emerald_ore"]
+rocks = ["#minecraft:base_stone_overworld"]
+except_rocks = ["minecraft:andesite"]
+```
+
 ## Every option
 
 | Option | Default | Limits | What it does |
@@ -40,6 +90,8 @@ start, so it always matches the installed version.
 | `dimensions` | the Overworld | ids, or `["*"]` | See [Where veins generate](Where-veins-generate#dimensions) **(1.4.0)** |
 | `biomes`, `except_biomes` | every biome | ids or `#tags` | See [Where veins generate](Where-veins-generate#biomes) **(1.4.0)** |
 | `near` | none | a vein's name, `"copper"`, `"iron"` | Only inside another vein's zones, see [near](Where-veins-generate#near-another-vein) **(1.4.0)** |
+
+Each [message of the report](Troubleshooting) is explained on its own page.
 
 **A file that is wrong is skipped, never half-applied**, and the [reload report](Config-file#oreveintweaker-reload)
 gives the reason. An option the mod does not know (a misspelt name) is ignored, and the report names it.
@@ -77,6 +129,14 @@ raw_percent = 1
 # so 75% filler
 ```
 
+| | `ore_percent` | `raw_percent` | Filler |
+|---|---|---|---|
+| As vanilla | `19.6` | `0.4` | 80% |
+| Rich | `40` | `1` | 59% |
+| Only ore | `100` | | none |
+| Decorative | `0` | | 100% |
+| Raw blocks only | `0` | `10` | 90% |
+
 Vanilla's veins are about 20% ore and 0.4% raw blocks. If the two add up to more than 100, they are
 brought down to 100 and the reload report says so. `raw_percent` left out is 0.
 
@@ -87,6 +147,8 @@ brought down to 100 and the reload report says so. `raw_percent` left out is 0.
 | `"vanilla"` | richer in the middle of the vein than at its ends, as vanilla's |
 | `"even"` | the same everywhere |
 | `"core"` | all the ore in the heart of the ribbons (or of a `mass`), the filler around it, like a crust |
+
+[The three side by side](Options-in-pictures#ore_layout).
 
 With `"vanilla"` the share is an average: large veins are a little richer. The older `ore_amount` and
 `raw_block_amount` still work, and a file that uses them is unchanged: `ore_amount = 1` is 20% ore,
@@ -105,7 +167,8 @@ With `"vanilla"` the share is an average: large veins are a little richer. The o
   ![size 20](images/size-20.png)
 
 - **Around 270 all the rock is vein**, but the 30% of [holes](Shapes#every-value) of a vanilla ribbon: nothing
-  more fits, and the reload report says so.
+  more fits, and the reload report says so. That can be
+  useful: [two ores, one vein](Recipes#two-ores-one-vein).
 
 `[copper]` and `[iron]` stay at 4.5: those are vanilla's own ribbons, which the mod does not touch. Turn
 them off and write a vein file for bigger ones.
@@ -118,6 +181,8 @@ them off and write a vein file for bigger ones.
 size = 0.2        # small veins...
 frequency = 10    # ...ten times as many as vanilla copper's
 ```
+
+[Maps of a few pairs](Options-in-pictures#size-and-frequency), and [how to choose](Balancing#which-option-moves-which-count).
 
 - The blocks are **`frequency` x `size`** times vanilla copper's: 2 here. Above `4.5` the ribbons get
   [thicker](#big-sizes) to hold them **(1.6.0; it was the limit)**.
@@ -147,6 +212,10 @@ ore_deepslate = "minecraft:deepslate_coal_ore"
 **(1.4.0)** The seed decides the vein's ribbons and its rolls; left out, it is the file name. A vein
 keeps its shape whatever the other files are, so adding or removing a file never moves the others.
 
-- To **rename a file** without changing its vein, set `seed` to the old name.
+- To **rename a file** without changing its vein, set `seed` to the old name:
+  ```toml
+  # was zinc.toml, now create_zinc.toml
+  seed = "zinc"
+  ```
 - To **try other ribbons**, change the seed (for the chunks generated afterwards).
 - Two veins with the same seed lie on top of each other; the reload report says so.

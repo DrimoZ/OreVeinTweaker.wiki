@@ -1,4 +1,5 @@
-**(1.4.0)** Vein files only. One line:
+**(1.4.0)** Vein files only. Four shapes are built in, [nine more](#a-library-of-shapes) are here to paste, and you can
+[make your own](#your-own-shapes). One line:
 
 ```toml
 shape = "column"
@@ -12,7 +13,7 @@ shape = "column"
 | `mass` | no ribbons: the zone itself filled, as solid blobs, like a deposit |
 
 Each picture is a side view of one vein at `size = 1`, Y -40 to 60: 256 blocks wide, 32 deep, the
-nearer blocks brighter. They are drawn block by block by the mod's own algorithm, so they are exactly
+nearer blocks brighter, ore and filler alike in orange. They are drawn block by block by the mod's own algorithm, so they are exactly
 what generates. In game, [strip](Strip-and-keys) shows them the same way.
 
 | `ribbon` | `column` |
@@ -78,8 +79,136 @@ A vein is a **zone**, and **ribbons** winding through it.
 |---|---|---|
 | ![tube](images/shape-tube.png) | ![thick](images/shape-thick.png) | ![walls](images/shape-walls.png) |
 
+[Each value on its own, in pictures](Options-in-pictures#thickness).
+
 `thickness` and `fill` both make fatter ribbons, in two ways: `thickness` enlarges the pattern, so ribbons
 are also further apart; `fill` keeps them where they are and swells them until they touch.
+
+## A library of shapes
+
+**(1.6.0)** Paste one in `config/oreveintweaker/shapes/` under its name, and write `shape = "that name"` in a vein.
+The pictures are that shape alone, with the `size` given under them.
+
+### `needle`: fine spikes
+
+```toml
+# config/oreveintweaker/shapes/needle.toml
+stretch = [0.3, 6, 0.3]
+fill = 0.06
+holes = 0
+```
+
+### `trunk`: thick pillars, solid
+
+```toml
+# config/oreveintweaker/shapes/trunk.toml
+stretch = [0.6, 5, 0.6]
+thickness = 2.5
+fill = 0.15
+holes = 0
+```
+
+### `tower`: a deposit stood on end
+
+```toml
+# config/oreveintweaker/shapes/tower.toml
+stretch = [0.5, 3, 0.5]
+fill = 1
+holes = 0
+```
+
+| `needle`, size 2 | `trunk`, size 4 | `tower`, size 4 |
+|---|---|---|
+| ![](images/lib-needle.png) | ![](images/lib-trunk.png) | ![](images/lib-tower.png) |
+
+### `seam`: a flat bed, as coal really lies
+
+```toml
+# config/oreveintweaker/shapes/seam.toml
+stretch = [3, 0.2, 3]
+fill = 1
+holes = 0.05
+fade = 4
+```
+
+### `lens`: a flattened deposit
+
+```toml
+# config/oreveintweaker/shapes/lens.toml
+stretch = [2, 0.5, 2]
+fill = 1
+holes = 0
+```
+
+### `curtain`: tall thin walls
+
+```toml
+# config/oreveintweaker/shapes/curtain.toml
+stretch = [5, 5, 0.4]
+fill = 0.06
+holes = 0.1
+```
+
+| `seam`, size 3 | `lens`, size 4 | `curtain`, size 3 |
+|---|---|---|
+| ![](images/lib-seam.png) | ![](images/lib-lens.png) | ![](images/lib-curtain.png) |
+
+### `cloud`: ore scattered through a zone
+
+No ribbon and nine blocks out of ten left as they were: grains of ore in the rock, as real low-grade deposits.
+
+```toml
+# config/oreveintweaker/shapes/cloud.toml
+fill = 1
+holes = 0.9
+```
+
+### `lace`: a net of thin veinlets
+
+```toml
+# config/oreveintweaker/shapes/lace.toml
+thickness = 0.4
+fill = 0.05
+holes = 0
+```
+
+### `shells`: hollow, winding chambers
+
+```toml
+# config/oreveintweaker/shapes/shells.toml
+thickness = 2
+fill = 0.5
+hollow = 0.7
+holes = 0
+```
+
+| `cloud`, size 1 | `lace`, size 2 | `shells`, size 3 |
+|---|---|---|
+| ![](images/lib-cloud.png) | ![](images/lib-lace.png) | ![](images/lib-shells.png) |
+
+### Changing a built-in shape for every vein
+
+A file named after one starts from it, so it only says what changes:
+
+```toml
+# config/oreveintweaker/shapes/layer.toml
+holes = 0
+fade = 5
+```
+
+### Making your own
+
+Start from the closest one and change **one value at a time**: [each value in pictures](Options-in-pictures#thickness).
+
+| You want | Change |
+|---|---|
+| fatter, and further apart | `thickness` up |
+| fatter, in the same place | `fill` up |
+| a solid lump | `fill = 1`, `holes = 0` |
+| something to walk along inside | `thickness` up, then `hollow` up |
+| taller | the middle number of `stretch` up, the two others down |
+| a clean cut at the top and bottom | `fade = 0` |
+| more blocks | none of these: `size` or `frequency` |
 
 ## `size` means the same for every shape
 

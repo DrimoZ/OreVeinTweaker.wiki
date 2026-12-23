@@ -10,7 +10,26 @@ client, it only adds the two optional [strip keys](Strip-and-keys#two-keys).
 
 ## Normal iron and copper ore?
 
-Untouched. Only the large veins are affected, and new veins are added next to the normal ores.
+Untouched. Only the large veins are affected, and new veins are added next to the normal ores. To have veins and nothing
+else, add [this small datapack](Balancing#only-veins-no-scattered-ore).
+
+## I changed something and nothing happened?
+
+You are probably in chunks that existed before. [The list of things to check](Troubleshooting#i-see-no-difference).
+
+## How do I find a vein to look at it?
+
+`/oreveintweaker strip 4` in new chunks of a **throwaway** world. The [reload report](Config-file#oreveintweaker-reload)
+says how many there are: for a test, put `frequency = 10`.
+
+## How many veins can I add?
+
+As many as you want. Each one costs a little generation time, about 1% per 50 blocks of its height range
+([measured](Precision#cost-160)).
+
+## Can I share a vein?
+
+Yes: a vein is one text file, send it. The same file in two worlds of the same seed gives the same veins.
 
 ## Compatibility
 
@@ -30,6 +49,20 @@ Untouched. Only the large veins are affected, and new veins are added next to th
 Yes **(1.6.0)**: only in chosen rocks, and with the ore block of each rock. See [Ore by rock](Ore-by-rock).
 Other veins are placed while the world is still plain stone, before deepslate, andesite, dirt or caves
 exist: caves cut through them afterwards, and the stone around becomes deepslate or andesite as usual.
+
+## Can I place a block that is not an ore?
+
+Yes, any full block: [recipes](Recipes#not-ores). `ore` is only the name of the option.
+
+## What about a vein with several ores?
+
+[Several ways](Recipes#several-ores-together): mixed, one inside the other, one above the other, or one that follows
+another.
+
+## Can I remove it later?
+
+Yes. It adds no block and no item: chunks already generated keep their veins, made of ordinary blocks, and new ones
+are vanilla's again.
 
 ## Why TOML and not JSON?
 

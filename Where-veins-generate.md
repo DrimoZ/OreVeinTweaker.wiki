@@ -18,6 +18,15 @@ Left out (or `[]` in the main config file), there is no limit: a new vein goes i
   in its own base block: never in lava, water or air.
 - A dimension needs a normal terrain generator. Superflat, void and some mods' own generators get
   nothing.
+```toml
+dimensions = ["minecraft:the_nether"]                         # the Nether only
+dimensions = ["minecraft:overworld", "aether:the_aether"]     # two of them, one from a mod
+dimensions = ["*"]                                            # all, those of mods included
+```
+
+Mind the heights: the Nether is solid from Y 0 to 127 with lava up to 31, the End's islands are mostly around Y 50.
+The [ids](Names#dimensions), and [recipes](Recipes#in-one-place-only).
+
 - **Copper and iron** only exist where vanilla makes them (the Overworld, or a dimension a datapack
   gives them), so for them `dimensions` can only narrow that down.
 
@@ -26,6 +35,15 @@ Left out (or `[]` in the main config file), there is no limit: a new vein goes i
 - **By id** (`"minecraft:desert"`) or **by tag** (`"#minecraft:is_badlands"`). A tag covers every biome
   of a kind, modded ones included when the mod tags them: `#forge:is_desert` on Forge, `#c:is_desert` on
   NeoForge.
+```toml
+biomes = ["minecraft:desert"]                                    # one biome
+biomes = ["#minecraft:is_mountain", "minecraft:meadow"]          # a kind of biome, and one more
+except_biomes = ["#minecraft:is_ocean", "#minecraft:is_river"]   # everywhere but under water
+biomes = ["minecraft:lush_caves"]                                # a cave biome: only down there
+```
+
+Every [id and tag](Names#biomes) of vanilla is on the page Names.
+
 - `except_biomes` wins over `biomes`.
 - **The biome is the one at the block**, the one F3 shows when you stand there. Underground that is
   often a cave biome (`dripstone_caves`, `lush_caves`, `deep_dark`), not the biome on the surface above.
@@ -79,6 +97,9 @@ max_y = 30
   ```
 - It reads the vein noises, never the blocks already placed: a chunk does not depend on its neighbours,
   and the result is the same whatever order chunks generate in.
+
+**Some uses**, all on the page [Recipes](Recipes#an-ore-that-follows-another): an ore that only comes with coal, or specks of
+calcite that tell a miner diamonds are close.
 
 Measured on a fresh world, with a twin vein sharing its seed but without `near`: of the blocks the
 twin's ribbons hold, 41% were inside the zones of a size 4.5 master and went to the `near` vein, the rest

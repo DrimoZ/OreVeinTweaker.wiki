@@ -22,6 +22,18 @@ Two lists in the `[strip]` section of the config, which the commands edit for yo
 3. then the built-in rules: `keep_ores`, `keep_storage_blocks`, `keep_bedrock` (all `true` by default);
 4. everything else goes.
 
+```toml
+[strip]
+    keep = ["minecraft:calcite", "minecraft:smooth_basalt"]     # my fillers
+    remove = ["#minecraft:coal_ores"]                            # too common to look at
+    keep_ores = true
+    keep_storage_blocks = true
+    keep_bedrock = true
+    min_y = -64
+    max_y = 80
+    default_radius = 4
+```
+
 Entries are block ids from any mod, or `#tags` (`#forge:ores/gold`).
 
 | Command | What it does |
@@ -44,6 +56,8 @@ Adding a block to `keep` that is also in `remove` says so: `remove` wins.
 
 **Seeing a vein file's filler.** Fillers like granite or concrete are not ores, so strip removes them.
 Keep them for a test: `/oreveintweaker strip keep add calcite`, strip, then `strip keep del calcite`.
+
+**More examples**: a single chunk, only below Y 0, a single ore, one block at a time: [Commands](Commands#examples).
 
 ## Two keys
 
